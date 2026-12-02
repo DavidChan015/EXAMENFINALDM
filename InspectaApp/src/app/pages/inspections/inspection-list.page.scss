@@ -1,0 +1,130 @@
+.list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1.15rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.25rem;
+  color: var(--ion-color-primary);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+h1 {
+  margin: 0;
+  color: #173c39;
+  font-size: 1.65rem;
+}
+
+.filter-row {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0.5rem 1rem 0;
+}
+
+.filter-button {
+  margin: 0;
+}
+
+.inspection-list {
+  padding-bottom: 6rem;
+}
+
+.inspection-card {
+  margin: 0 0 0.9rem;
+  border-radius: 1rem;
+}
+
+.card-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.card-copy {
+  min-width: 0;
+}
+
+.inspection-code,
+.inspection-type,
+.inspection-date {
+  margin: 0.2rem 0;
+  color: var(--ion-color-medium);
+  font-size: 0.85rem;
+}
+
+.inspection-code {
+  color: var(--ion-color-primary);
+  font-weight: 700;
+}
+
+.card-copy h2 {
+  overflow: hidden;
+  margin: 0.25rem 0;
+  color: #173c39;
+  font-size: 1.05rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.inspection-thumbnail,
+.thumbnail-placeholder {
+  flex: 0 0 4.5rem;
+  width: 4.5rem;
+  height: 4.5rem;
+  overflow: hidden;
+  border-radius: 0.8rem;
+  background: #e8f0ef;
+}
+
+.inspection-thumbnail::part(image) {
+  object-fit: cover;
+}
+
+.thumbnail-placeholder {
+  display: grid;
+  place-items: center;
+  color: var(--ion-color-medium);
+  font-size: 1.6rem;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.6rem;
+}
+
+.chips ion-chip {
+  margin: 0;
+}
+
+.empty-state,
+.loading-state {
+  display: grid;
+  justify-items: center;
+  gap: 0.7rem;
+  padding: 3rem 1.5rem;
+  color: var(--ion-color-medium);
+  text-align: center;
+}
+
+.empty-state ion-icon {
+  color: #83a7a3;
+  font-size: 3rem;
+}
+
+.empty-state h2 {
+  margin: 0;
+  color: #173c39;
+  font-size: 1.2rem;
+}
+
+.empty-state p {
+  max-width: 22rem;
+  margin: 0;
+}

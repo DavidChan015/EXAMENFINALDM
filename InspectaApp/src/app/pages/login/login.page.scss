@@ -1,0 +1,47 @@
+.login-content {
+  --background: #f5f8f7;
+  display: flex;
+}
+
+.login-panel {
+  width: min(100%, 440px);
+  margin: clamp(2rem, 12vh, 7rem) auto 2rem;
+  padding: 1.75rem;
+  border-radius: 1.25rem;
+  background: #ffffff;
+  box-shadow: 0 16px 48px rgba(15, 54, 51, 0.1);
+}
+
+.brand-mark {
+  display: grid;
+  width: 3.25rem;
+  height: 3.25rem;
+  place-items: center;
+  border-radius: 1rem;
+  background: var(--ion-color-primary);
+  color: #ffffff;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+h1 {
+  margin: 1.5rem 0 0.4rem;
+  color: #173c39;
+  font-size: 1.8rem;
+}
+
+.subtitle {
+  margin: 0 0 1.75rem;
+  color: #667b79;
+}
+
+.field-errors {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.35rem 1rem 0.55rem;
+}
+
+.submit-button {
+  margin-top: 1.5rem;
+  height: 3rem;
+}

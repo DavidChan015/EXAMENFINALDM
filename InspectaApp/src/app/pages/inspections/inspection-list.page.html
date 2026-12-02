@@ -1,0 +1,140 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>InspectaApp</ion-title>
+    <ion-buttons slot="end">
+      <ion-button routerLink="/perfil" aria-label="Abrir perfil">
+        <ion-icon name="person-circle-outline" slot="start"></ion-icon>
+        <span>{{ profile()?.nombre_completo || 'Inspector' }} · 3947</span>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="refresh($event)">
+    <ion-refresher-content pullingText="Desliza para actualizar" refreshingSpinner="crescent"></ion-refresher-content>
+  </ion-refresher>
+
+  <section class="list-heading ion-padding-horizontal">
+    <div>
+      <p class="eyebrow">REGISTRO DE SEGURIDAD</p>
+      <h1>Inspecciones</h1>
+    </div>
+    <ion-button fill="clear" routerLink="/perfil" aria-label="Ver perfil">
+      <ion-icon name="settings-outline" slot="icon-only"></ion-icon>
+    </ion-button>
+  </section>
+
+  <div class="filter-row">
+    <ion-button
+      id="inspection-filter-trigger"
+      class="filter-button"
+      fill="outline"
+      aria-label="Filtrar inspecciones"
+      (click)="openFilterPopover()"
+    >
+      <ion-icon name="funnel-outline" slot="start"></ion-icon>
+      Filtrar: {{ selectedStatus() }}
+    </ion-button>
+  </div>
+  <ion-popover
+    [isOpen]="filterPopoverOpen()"
+    side="bottom"
+    alignment="end"
+    (didDismiss)="filterPopoverOpen.set(false)"
+  >
+    <ng-template>
+      <ion-list lines="none">
+        <ion-item button detail="false" (click)="selectStatus('Todas')">
+          <ion-label>Todas</ion-label>
+          @if (selectedStatus() === 'Todas') {
+            <ion-icon name="checkmark-outline" slot="end" color="primary"></ion-icon>
+          }
+        </ion-item>
+        <ion-item button detail="false" (click)="selectStatus('Conforme')">
+          <ion-label>Conforme</ion-label>
+          @if (selectedStatus() === 'Conforme') {
+            <ion-icon name="checkmark-outline" slot="end" color="primary"></ion-icon>
+          }
+        </ion-item>
+        <ion-item button detail="false" (click)="selectStatus('No conforme')">
+          <ion-label>No conforme</ion-label>
+          @if (selectedStatus() === 'No conforme') {
+            <ion-icon name="checkmark-outline" slot="end" color="primary"></ion-icon>
+          }
+        </ion-item>
+      </ion-list>
+    </ng-template>
+  </ion-popover>
+
+  <ion-searchbar
+    aria-label="Buscar por sitio o código"
+    placeholder="Buscar sitio o código"
+    [debounce]="150"
+    (ionInput)="setSearchText($event.detail.value)"
+  ></ion-searchbar>
+
+  @if (loading()) {
+    <div class="loading-state">
+      <ion-spinner name="crescent"></ion-spinner>
+      <ion-text color="medium">Cargando tus inspecciones…</ion-text>
+    </div>
+  }
+
+  @if (!loading() && filteredInspections.length) {
+    <section class="inspection-list ion-padding-horizontal">
+      @for (inspection of filteredInspections; track inspection.id) {
+        <ion-card
+          class="inspection-card"
+          button
+          [routerLink]="['/inspecciones', inspection.id]"
+        >
+          <ion-card-content>
+            <div class="card-main">
+              <div class="card-copy">
+                <p class="inspection-code">{{ inspection.codigo }}</p>
+                <h2>{{ inspection.nombre_sitio }}</h2>
+                <p class="inspection-type">{{ inspection.tipo_inspeccion?.nombre }}</p>
+                <p class="inspection-date">{{ inspection.fecha_inspeccion | date:'mediumDate' }}</p>
+              </div>
+              @if (inspection.fotografias[0]?.displayUrl; as photo) {
+                <ion-img
+                  class="inspection-thumbnail"
+                  [src]="photo"
+                  alt="Evidencia de la inspección"
+                ></ion-img>
+              } @else if (!inspection.fotografias.length) {
+                <div class="thumbnail-placeholder">
+                  <ion-icon name="image-outline"></ion-icon>
+                </div>
+              }
+            </div>
+            <div class="chips">
+              <ion-chip [color]="inspection.estado === 'Conforme' ? 'success' : 'danger'">
+                <ion-label>{{ inspection.estado }}</ion-label>
+              </ion-chip>
+              @if (inspection.severidad) {
+                <ion-chip color="warning">
+                  <ion-label>{{ inspection.severidad }}</ion-label>
+                </ion-chip>
+              }
+            </div>
+          </ion-card-content>
+        </ion-card>
+      }
+    </section>
+  }
+
+  @if (!loading() && filteredInspections.length === 0) {
+    <section class="empty-state">
+      <ion-icon name="clipboard-outline"></ion-icon>
+      <h2>{{ inspections().length ? 'Sin resultados' : 'Aún no hay inspecciones' }}</h2>
+      <p>
+        {{ inspections().length
+          ? 'Prueba con otro filtro o término de búsqueda.'
+          : 'Usa el botón para registrar tu primera inspección.' }}
+      </p>
+    </section>
+  }
+
+</ion-content>

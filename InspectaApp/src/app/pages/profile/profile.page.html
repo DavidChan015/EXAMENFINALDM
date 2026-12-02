@@ -1,0 +1,85 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/inspecciones"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Mi perfil</ion-title>
+    <ion-buttons slot="end">
+      <ion-button aria-label="Cerrar sesión" (click)="logout()">
+        <ion-icon name="log-out-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <section class="profile-heading">
+    <div class="avatar">{{ profile().nombre_completo.slice(0, 1) || 'I' }}</div>
+    <div>
+      <h1>Datos del inspector</h1>
+      <p>{{ email() }}</p>
+    </div>
+  </section>
+
+  <form #profileForm="ngForm" (ngSubmit)="save(profileForm)" novalidate>
+    <ion-list lines="full">
+      <ion-item>
+        <ion-input
+          #nombre="ngModel"
+          [ngModel]="profile().nombre_completo"
+          (ngModelChange)="updateProfileField('nombre_completo', $event)"
+          label="Nombre completo"
+          labelPlacement="stacked"
+          maxlength="120"
+          minlength="2"
+          name="nombre_completo"
+          required
+        ></ion-input>
+      </ion-item>
+      @if (nombre.invalid && (nombre.touched || nombre.dirty)) {
+        <ion-note class="field-error" color="danger">
+          Ingresa el nombre completo (mínimo 2 caracteres).
+        </ion-note>
+      }
+
+      <ion-item>
+        <ion-input
+          [ngModel]="profile().telefono"
+          (ngModelChange)="updateProfileField('telefono', $event)"
+          autocomplete="tel"
+          label="Teléfono"
+          labelPlacement="stacked"
+          maxlength="30"
+          name="telefono"
+          type="tel"
+        ></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-input
+          [ngModel]="profile().cargo"
+          (ngModelChange)="updateProfileField('cargo', $event)"
+          label="Cargo"
+          labelPlacement="stacked"
+          maxlength="100"
+          name="cargo"
+        ></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-input
+          [ngModel]="profile().zona_asignada"
+          (ngModelChange)="updateProfileField('zona_asignada', $event)"
+          label="Zona asignada"
+          labelPlacement="stacked"
+          maxlength="120"
+          name="zona_asignada"
+        ></ion-input>
+      </ion-item>
+    </ion-list>
+
+    <ion-button class="save-button" expand="block" type="submit" [disabled]="profileForm.invalid || saving()">
+      {{ saving() ? 'Guardando…' : 'Guardar cambios' }}
+    </ion-button>
+  </form>
+</ion-content>

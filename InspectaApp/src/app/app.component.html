@@ -1,0 +1,13 @@
+<ion-app>
+  <ion-router-outlet></ion-router-outlet>
+  @if (showNewInspectionButton()) {
+    <ion-button
+      class="new-inspection-button"
+      (click)="openNewInspection()"
+      aria-label="Nueva inspección"
+    >
+      <ion-icon name="add" slot="start"></ion-icon>
+      Nueva inspección
+    </ion-button>
+  }
+</ion-app>

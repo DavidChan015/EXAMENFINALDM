@@ -1,0 +1,138 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/inspecciones"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detalle de inspección</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  @if (loading()) {
+    <div class="loading-state">
+      <ion-spinner name="crescent"></ion-spinner>
+      <ion-text color="medium">Cargando detalle…</ion-text>
+    </div>
+  }
+
+  @if (loadError(); as error) {
+    <div class="empty-detail">
+      <ion-text color="danger">{{ error }}</ion-text>
+    </div>
+  }
+
+  @if (inspection(); as item) {
+    <section class="detail-heading">
+      <p class="eyebrow">{{ item.codigo }}</p>
+      <h1>{{ item.nombre_sitio }}</h1>
+      <p class="type-name">{{ item.tipo_inspeccion?.nombre }}</p>
+      <div class="status-chips">
+        <ion-chip [color]="item.estado === 'Conforme' ? 'success' : 'danger'">
+          <ion-label>{{ item.estado }}</ion-label>
+        </ion-chip>
+        @if (item.severidad) {
+          <ion-chip color="warning">
+            <ion-label>{{ item.severidad }}</ion-label>
+          </ion-chip>
+        }
+      </div>
+      <ion-button
+        class="delete-inspection-button"
+        aria-label="Eliminar inspección"
+        color="danger"
+        expand="block"
+        fill="outline"
+        [disabled]="deleting()"
+        (click)="confirmDelete()"
+      >
+        <ion-icon name="trash-outline" slot="start"></ion-icon>
+        Eliminar inspección
+      </ion-button>
+    </section>
+
+    <ion-card class="details-card">
+      <ion-card-content>
+        <ion-list lines="none">
+          <ion-item>
+            <ion-label>
+              <p>Fecha de inspección</p>
+              <h2>{{ item.fecha_inspeccion | date:'longDate' }}</h2>
+            </ion-label>
+          </ion-item>
+          @if (item.observaciones) {
+            <ion-item>
+              <ion-label class="ion-text-wrap">
+                <p>Observaciones</p>
+                <h2>{{ item.observaciones }}</h2>
+              </ion-label>
+            </ion-item>
+          }
+          <ion-item>
+            <ion-label>
+              <p>Requiere seguimiento</p>
+              <h2>{{ item.requiere_seguimiento ? 'Sí' : 'No' }}</h2>
+            </ion-label>
+          </ion-item>
+          @if (item.fecha_seguimiento) {
+            <ion-item>
+              <ion-label>
+                <p>Fecha de seguimiento</p>
+                <h2>{{ item.fecha_seguimiento | date:'longDate' }}</h2>
+              </ion-label>
+            </ion-item>
+          }
+        </ion-list>
+      </ion-card-content>
+    </ion-card>
+
+    <section class="gallery-section">
+      <div class="gallery-heading">
+        <h2>Evidencia fotográfica</h2>
+        <ion-note color="medium">{{ item.fotografias.length }} fotos</ion-note>
+      </div>
+      @if (item.fotografias.length) {
+        <ion-grid>
+          <ion-row>
+            @for (photo of item.fotografias; track photo.id) {
+              <ion-col size="4" size-md="3">
+                <button
+                  class="gallery-photo"
+                  type="button"
+                  [disabled]="!photo.displayUrl"
+                  (click)="openPhoto(photo)"
+                  aria-label="Ampliar fotografía"
+                >
+                  @if (photo.displayUrl) {
+                    <ion-img [src]="photo.displayUrl" alt="Evidencia de inspección"></ion-img>
+                  } @else {
+                    <ion-spinner name="crescent"></ion-spinner>
+                  }
+                </button>
+              </ion-col>
+            }
+          </ion-row>
+        </ion-grid>
+      } @else {
+        <p class="empty-gallery">Esta inspección no tiene fotografías adjuntas.</p>
+      }
+    </section>
+  }
+
+  <ion-modal [isOpen]="photoModalOpen()" (didDismiss)="photoModalOpen.set(false)">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-title>Fotografía</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="photoModalOpen.set(false)">Cerrar</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="photo-modal-content">
+        @if (selectedPhoto()?.displayUrl; as photoUrl) {
+          <ion-img [src]="photoUrl" alt="Fotografía ampliada"></ion-img>
+        }
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+</ion-content>

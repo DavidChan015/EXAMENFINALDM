@@ -1,0 +1,68 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>InspectaApp</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding login-content">
+  <main class="login-panel">
+    <div class="brand-mark" aria-hidden="true">I</div>
+    <h1>Bienvenido</h1>
+    <p class="subtitle">Ingresa para continuar con tus inspecciones.</p>
+
+    <form #loginForm="ngForm" (ngSubmit)="submit(loginForm)" novalidate>
+      <ion-item>
+        <ion-input
+          #email="ngModel"
+          [(ngModel)]="credentials.email"
+          autocomplete="username"
+          email
+          label="Correo electrónico"
+          labelPlacement="stacked"
+          name="email"
+          required
+          type="email"
+        ></ion-input>
+      </ion-item>
+      @if (email.invalid && (email.touched || email.dirty)) {
+        <div class="field-errors">
+          @if (email.errors?.['required']) {
+            <ion-note color="danger">El correo es obligatorio.</ion-note>
+          }
+          @if (email.errors?.['email']) {
+            <ion-note color="danger">Ingresa un correo válido.</ion-note>
+          }
+        </div>
+      }
+
+      <ion-item>
+        <ion-input
+          #password="ngModel"
+          [(ngModel)]="credentials.password"
+          autocomplete="current-password"
+          label="Contraseña"
+          labelPlacement="stacked"
+          name="password"
+          required
+          type="password"
+        ></ion-input>
+      </ion-item>
+      @if (password.invalid && (password.touched || password.dirty)) {
+        <div class="field-errors">
+          @if (password.errors?.['required']) {
+            <ion-note color="danger">La contraseña es obligatoria.</ion-note>
+          }
+        </div>
+      }
+
+      <ion-button
+        class="submit-button"
+        expand="block"
+        type="submit"
+        [disabled]="loginForm.invalid || submitting()"
+      >
+        {{ submitting() ? 'Ingresando…' : 'Ingresar' }}
+      </ion-button>
+    </form>
+  </main>
+</ion-content>

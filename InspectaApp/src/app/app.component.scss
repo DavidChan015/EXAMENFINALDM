@@ -1,0 +1,8 @@
+.new-inspection-button {
+  position: fixed;
+  right: calc(1rem + env(safe-area-inset-right, 0px));
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  z-index: 1000;
+  --border-radius: 999px;
+  --box-shadow: 0 4px 14px rgb(0 0 0 / 22%);
+}
