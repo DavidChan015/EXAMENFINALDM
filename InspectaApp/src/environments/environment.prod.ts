@@ -1,4 +1,4 @@
 export const environment = {
   production: true,
-  apiUrl: 'https://greg-intelligent-finished-modified.trycloudflare.com',
+  apiUrl: 'http://13.221.198.207:3000',
 };
